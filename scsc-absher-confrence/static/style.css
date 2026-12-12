@@ -170,6 +170,3 @@ button:active { transform: translateY(0); }
     .brand { font-size: 14px; }
     .intro { font-size: 14px; margin-bottom: 28px; }
 }
-body{
-    background-color: #f5672e !important;
-}
