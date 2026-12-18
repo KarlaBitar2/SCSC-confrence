@@ -1,12 +1,12 @@
 /* SCSC & ABSHER CONFERENCE - Corporate Registration Design */
 :root {
-    --navy: #112C4F;
-    --blue: #2E899E;
-    --background: #F7F7F7;
-    --gray: #EAEAEA;
-    --white: #FFFFFF;
-    --text: #26384B;
-    --muted: #718096;
+    --navy: #112c11;
+    --blue: #112c4f;
+    --background: #dadff8;
+    --gray: #77767e;
+    --white: #f7f7f7;
+    --text: #f3d218;
+    --muted: #040422;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -274,4 +274,17 @@ html[dir="rtl"] .success {
 
     text-align: center;
 
+}
+.top-logos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 15px 25px;
+}
+
+.top-logos img {
+    width: 65px;
+    height: 55px;
+    object-fit: contain;
 }
