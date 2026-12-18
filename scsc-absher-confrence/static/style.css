@@ -1,38 +1,71 @@
+
 /* SCSC & ABSHER CONFERENCE - Corporate Registration Design */
+
 :root {
-    --navy: #112c11;
-    --blue: #112c4f;
-    --background: #dadff8;
-    --gray: #77767e;
-    --white: #f7f7f7;
-    --text: #f3d218;
-    --muted: #040422;
+    --navy: #1c3d4f;
+    --turquoise: #1b5651;
+    --gold: #e8a85b;
+    --mist: #F4F6F5;
+    --charcoal: #202C36;
+    --white: #ffffff;
+    --border: #dce5e2;
+    --muted: #64747a;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: radial-gradient(circle at top left, rgba(46,137,158,.10), transparent 35%), var(--background);
-    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(27, 86, 81, .08), transparent 35%),
+        var(--mist);
+    color: var(--charcoal);
     min-height: 100vh;
     padding: 55px 20px;
 }
 
-.page { width: 100%; max-width: 1050px; margin: auto; }
+.page {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* Main registration card */
 
 .form-card {
     background: var(--white);
     width: 100%;
     padding: 50px 55px;
     border-radius: 18px;
-    border-top: 7px solid var(--navy);
-    box-shadow: 0 15px 45px rgba(17,44,79,.09);
+    border-top: 6px solid var(--gold);
+    box-shadow: 0 15px 45px rgba(28, 61, 79, .10);
 }
+
+/* Logos INSIDE the form card */
+
+.form-logos {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.form-logos img {
+    width: 55px;
+    height: 45px;
+    object-fit: contain;
+}
+
+/* Branding and headings */
 
 .brand {
     text-align: center;
-    color: var(--blue);
+    color: var(--turquoise);
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -41,7 +74,7 @@ body {
 
 .eyebrow {
     text-align: center;
-    color: var(--blue);
+    color: var(--gold);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 4px;
@@ -64,6 +97,38 @@ h1 {
     margin-bottom: 40px;
 }
 
+/* Language switch */
+
+.language-switch {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: var(--muted);
+}
+
+.language-switch button {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--navy);
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.language-switch button:hover {
+    background: var(--turquoise);
+    color: var(--white);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Registration form */
+
 form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -79,34 +144,51 @@ label {
     font-weight: 650;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
     width: 100%;
     min-height: 49px;
     padding: 13px 15px;
-    border: 1px solid #DDE3E9;
+    border: 1px solid var(--border);
     border-radius: 9px;
-    background: var(--background);
-    color: var(--navy);
+    background: var(--mist);
+    color: var(--charcoal);
     font-family: inherit;
     font-size: 14px;
     outline: none;
     transition: all .25s ease;
 }
 
-input::placeholder, textarea::placeholder { color: #A0AAB5; }
-
-input:focus, select:focus, textarea:focus {
-    background: var(--white);
-    border-color: var(--blue);
-    box-shadow: 0 0 0 4px rgba(46,137,158,.12);
+input::placeholder,
+textarea::placeholder {
+    color: #89979a;
 }
 
-select { cursor: pointer; }
-textarea { min-height: 115px; resize: vertical; }
+input:focus,
+select:focus,
+textarea:focus {
+    background: var(--white);
+    border-color: var(--turquoise);
+    box-shadow: 0 0 0 4px rgba(27, 86, 81, .10);
+}
 
-label:has(textarea) { grid-column: 1 / -1; }
+select {
+    cursor: pointer;
+}
 
-button {
+textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+label:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+/* Submit button */
+
+button[type="submit"] {
     grid-column: 1 / -1;
     width: 100%;
     min-height: 54px;
@@ -123,13 +205,17 @@ button {
     transition: all .3s ease;
 }
 
-button:hover {
-    background: var(--blue);
+button[type="submit"]:hover {
+    background: var(--turquoise);
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(46,137,158,.20);
+    box-shadow: 0 8px 18px rgba(27, 86, 81, .20);
 }
 
-button:active { transform: translateY(0); }
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Error messages */
 
 .alert {
     padding: 15px 18px;
@@ -141,150 +227,87 @@ button:active { transform: translateY(0); }
     font-size: 14px;
 }
 
+/* Privacy notice */
+
 .privacy {
     margin-top: 30px;
     padding-top: 22px;
-    border-top: 1px solid var(--gray);
+    border-top: 1px solid var(--border);
     text-align: center;
     color: var(--muted);
     font-size: 12px;
     line-height: 1.8;
 }
 
+/* Success page */
+
 .success {
     text-align: center;
     padding: 40px 20px;
-    background: var(--background);
+    background: var(--mist);
     border-radius: 12px;
 }
 
-.success h1 { color: var(--blue); }
-.success p { color: var(--text); line-height: 1.8; }
-
-@media (max-width: 700px) {
-    body { padding: 20px 12px; }
-    .form-card { padding: 30px 20px; border-radius: 13px; }
-    form { grid-template-columns: 1fr; gap: 20px; }
-    label:has(textarea) { grid-column: auto; }
-    h1 { font-size: 27px; }
-    .brand { font-size: 14px; }
-    .intro { font-size: 14px; margin-bottom: 28px; }
-}
-.language-switch {
-
-    display: flex;
-
-    justify-content: flex-end;
-
-    align-items: center;
-
-    gap: 10px;
-
-    margin-bottom: 25px;
-
-    color: var(—muted);
-
+.success h1 {
+    color: var(--turquoise);
 }
 
-.language-switch button {
-
-    width: auto;
-
-    min-height: auto;
-
-    margin: 0;
-
-    padding: 8px 12px;
-
-    background: transparent;
-
-    color: var(—navy);
-
-    font-size: 13px;
-
-    border: 1px solid var(—gray);
-
+.success p {
+    color: var(--charcoal);
+    line-height: 1.8;
 }
 
-.language-switch {
-
-    display: flex;
-
-    justify-content: flex-end;
-
-    align-items: center;
-
-    gap: 10px;
-
-    margin-bottom: 25px;
-
-    color: var(--muted);
-
-}
-
-.language-switch button {
-
-    width: auto;
-
-    min-height: auto;
-
-    margin: 0;
-
-    padding: 8px 12px;
-
-    background: transparent;
-
-    color: var(--navy);
-
-    font-size: 13px;
-
-    border: 1px solid var(--gray);
-
-}
-
-.language-switch button:hover {
-
-    background: var(--blue);
-
-    color: white;
-
-    transform: none;
-
-    box-shadow: none;
-
-}
+/* Arabic layout */
 
 html[dir="rtl"] body {
-
     text-align: right;
-
 }
 
 html[dir="rtl"] .brand,
-
 html[dir="rtl"] .eyebrow,
-
 html[dir="rtl"] h1,
-
 html[dir="rtl"] .intro,
-
 html[dir="rtl"] .privacy,
-
 html[dir="rtl"] .success {
-
     text-align: center;
-
-}
-.top-logos {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    padding: 15px 25px;
 }
 
-.top-logos img {
-    width: 65px;
-    height: 55px;
-    object-fit: contain;
+/* Mobile responsive design */
+
+@media (max-width: 700px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .form-card {
+        padding: 30px 20px;
+        border-radius: 13px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    label:has(textarea) {
+        grid-column: auto;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .brand {
+        font-size: 14px;
+    }
+
+    .intro {
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    .form-logos img {
+        width: 35px;
+        height: 30px;
+    }
 }
