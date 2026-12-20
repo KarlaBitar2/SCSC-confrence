@@ -1,7 +1,18 @@
 import os
+import io
+import uuid
+import base64
 import requests
+import qrcode
 
-from flask import Flask, render_template, request
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    flash
+)
 
 app = Flask(__name__)
 
@@ -10,10 +21,16 @@ app.config["SECRET_KEY"] = os.environ.get(
     "change-this-before-deployment"
 )
 
-# Google Apps Script URL
 APPS_SCRIPT_URL = (
     "https://script.google.com/macros/s/"
     "AKfycbznbDmqMoTyTftKxXzGI5wqZ2SIMTsYDJbfggqz-szg51JtMwimxVQ6qVA974Ay7VZO/exec"
+)
+
+# Local testing URL.
+# Replace with your Render URL when deploying.
+BASE_URL = os.environ.get(
+    "BASE_URL",
+    "http://192.168.1.21:5000"
 )
 
 SECTORS = [
@@ -35,6 +52,35 @@ SECTORS = [
     "NGOs",
     "Other",
 ]
+
+
+def create_qr(registration_id):
+    checkin_url = (
+        f"{BASE_URL.rstrip('/')}/checkin/"
+        f"{registration_id}"
+    )
+
+    qr = qrcode.QRCode(
+        version=1,
+        box_size=10,
+        border=4
+    )
+
+    qr.add_data(checkin_url)
+    qr.make(fit=True)
+
+    image = qr.make_image(
+        fill_color="#1c3d4f",
+        back_color="white"
+    )
+
+    buffer = io.BytesIO()
+
+    image.save(buffer, format="PNG")
+
+    return base64.b64encode(
+        buffer.getvalue()
+    ).decode("utf-8")
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -127,6 +173,12 @@ def register():
 
     data["attendees"] = attendees
 
+    # Generate unique registration ID
+    registration_id = str(uuid.uuid4())
+
+    data["registration_id"] = registration_id
+    data["action"] = "register"
+
     try:
         response = requests.post(
             APPS_SCRIPT_URL,
@@ -142,13 +194,16 @@ def register():
             raise RuntimeError(
                 result.get(
                     "message",
-                    "Google Sheets could not save the registration."
+                    "Google Sheets could not save registration."
                 )
             )
 
+        # Generate QR only after successful saving
+        qr_image = create_qr(registration_id)
+
     except Exception:
         app.logger.exception(
-            "Could not save registration to Google Sheets."
+            "Registration failed."
         )
 
         return render_template(
@@ -156,15 +211,58 @@ def register():
             sectors=SECTORS,
             error=(
                 "We could not save your registration right now. "
-                "Please try again or contact the reception team."
+                "Please try again."
             ),
             data=data
         ), 503
 
     return render_template(
         "success.html",
-        company_name=data["company_name"]
+        company_name=data["company_name"],
+        registration_id=registration_id,
+        qr_image=qr_image
     )
+
+
+@app.route("/checkin/<registration_id>", methods=["GET", "POST"])
+def checkin(registration_id):
+
+    if request.method == "GET":
+        return render_template(
+            "checkin.html",
+            registration_id=registration_id
+        )
+
+    try:
+        response = requests.post(
+            APPS_SCRIPT_URL,
+            json={
+                "action": "checkin",
+                "registration_id": registration_id
+            },
+            timeout=30
+        )
+
+        response.raise_for_status()
+
+        result = response.json()
+
+        return render_template(
+            "checkin.html",
+            registration_id=registration_id,
+            result=result
+        )
+
+    except Exception:
+        app.logger.exception(
+            "Check-in failed."
+        )
+
+        return render_template(
+            "checkin.html",
+            registration_id=registration_id,
+            error="Could not confirm attendance. Please try again."
+        ), 503
 
 
 @app.route("/health")
@@ -173,4 +271,4 @@ def health():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
