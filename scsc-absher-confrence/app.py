@@ -30,7 +30,7 @@ APPS_SCRIPT_URL = (
 # Replace with your Render URL when deploying.
 BASE_URL = os.environ.get(
     "BASE_URL",
-    "http://192.168.1.21:5000"
+    "https://scsc-confrence.onrender.com"
 )
 
 SECTORS = [
