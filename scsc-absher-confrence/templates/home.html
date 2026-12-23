@@ -1,82 +1,179 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IMPACT Registration</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+
 <main class="page">
-<section class="form-card">
 
-    <div class="form-logos">
-        <img src="{{ url_for('static', filename='images/impact-logo.png') }}" alt="IMPACT">
-    </div>
+    <section class="form-card">
+        
+          <!-- LANGUAGE SWITCH -->
+          <div class="language-switch">
 
-    <div class="brand">SCSC & Absher Development Team</div>
-    <div class="eyebrow">FROM POTENTIAL TO PROGRESS</div>
+            <button type="button" onclick="setLanguage('en')">
+                English
+            </button>
 
-    <h1 data-en="Welcome to IMPACT" data-ar="أهلاً بكم في إيمباكت">
-        Welcome to IMPACT
-    </h1>
+            <span>|</span>
 
-    <p class="intro"
-       data-en="Please choose your registration type."
-       data-ar="يرجى اختيار نوع التسجيل.">
-       Please choose your registration type.
-    </p>
+            <button type="button" onclick="setLanguage('ar')">
+                العربية
+            </button>
 
-    <div class="language-switch">
-        <button type="button" onclick="setLanguage('en')">English</button>
-        <span>|</span>
-        <button type="button" onclick="setLanguage('ar')">العربية</button>
-    </div>
+        </div>
 
-    <div class="choice-grid">
 
-        <a href="{{ url_for('individual_registration') }}" class="choice-card">
-            <div class="choice-icon">👤</div>
-            <h2 data-en="Individual" data-ar="فرد">Individual</h2>
-            <p data-en="For young men and women"
-               data-ar="للشباب والصبايا">
-               For young men and women
-            </p>
-            <span data-en="Register as Individual →"
-                  data-ar="التسجيل كفرد ←">
-                  Register as Individual →
-            </span>
-        </a>
+        <!-- LOGOS HEADER -->
+        <div class="logos-header">
 
-        <a href="{{ url_for('company_registration') }}" class="choice-card">
-            <div class="choice-icon">🏢</div>
-            <h2 data-en="Company" data-ar="شركة">Company</h2>
-            <p data-en="For companies and organizations"
-               data-ar="للشركات والمؤسسات">
-               For companies and organizations
-            </p>
-            <span data-en="Register as Company →"
-                  data-ar="التسجيل كشركة ←">
-                  Register as Company →
-            </span>
-        </a>
+            <!-- Organization Logos - Left Side -->
+            <div class="form-logos">
 
-    </div>
+                <img src="{{ url_for('static', filename='images/scsc.png') }}"
+                     alt="SCSC Logo">
 
-    <p class="privacy">IMPACT Conference | SCSC & Absher Development Team</p>
-</section>
+                <img src="{{ url_for('static', filename='images/absher.jpeg') }}"
+                     alt="Absher Logo">
+
+                <img src="{{ url_for('static', filename='images/pioneers.png') }}"
+                     alt="Pioneers Logo">
+
+                <img src="{{ url_for('static', filename='images/center.jpeg') }}"
+                     alt="Center Logo">
+
+                <img src="{{ url_for('static', filename='images/social3.png') }}"
+                     alt="Social Logo">
+
+            </div>
+
+            <!-- IMPACT Logo - Right Side -->
+            <div class="impact-welcome">
+
+                <img
+                    src="{{ url_for('static', filename='images/impact-logo.png') }}"
+                    alt="IMPACT Logo"
+                    class="impact-main-logo"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- BRAND -->
+        <div class="brand">
+            SCSC & Absher Development Team
+        </div>
+
+        <!-- WELCOME TITLE -->
+        <h1 data-en="Welcome to IMPACT"
+            data-ar="أهلاً بكم في إيمباكت">
+            Welcome to IMPACT
+        </h1>
+
+        <div class="eyebrow">
+            FROM POTENTIAL TO PROGRESS
+        </div>
+
+        <!-- INTRO -->
+        <p class="intro"
+           data-en="Please choose your registration type."
+           data-ar="يرجى اختيار نوع التسجيل.">
+
+            Please choose your registration type.
+
+        </p>
+
+        <!-- REGISTRATION CHOICES -->
+        <div class="choice-grid">
+
+            <!-- INDIVIDUAL -->
+            <a href="{{ url_for('individual_registration') }}"
+               class="choice-card">
+
+                <div class="choice-icon">👤</div>
+
+                <h2 data-en="Individual"
+                    data-ar="فرد">
+                    Individual
+                </h2>
+
+                <p data-en="For young men and women"
+                   data-ar="للشباب والصبايا">
+                    For young men and women
+                </p>
+
+                <span data-en="Register as Individual →"
+                      data-ar="التسجيل كفرد ←">
+                    Register as Individual →
+                </span>
+
+            </a>
+
+            <!-- COMPANY -->
+            <a href="{{ url_for('company_registration') }}"
+               class="choice-card">
+
+                <div class="choice-icon">🏢</div>
+
+                <h2 data-en="Company"
+                    data-ar="شركة">
+                    Company
+                </h2>
+
+                <p data-en="For companies and organizations"
+                   data-ar="للشركات والمؤسسات">
+                    For companies and organizations
+                </p>
+
+                <span data-en="Register as Company →"
+                      data-ar="التسجيل كشركة ←">
+                    Register as Company →
+                </span>
+
+            </a>
+
+        </div>
+
+        <!-- FOOTER -->
+        <p class="privacy">
+            IMPACT Conference | SCSC & Absher Development Team
+        </p>
+
+    </section>
+
 </main>
 
 <script>
+
 function setLanguage(lang) {
+
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.documentElement.dir =
+        lang === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-en]").forEach(element => {
-        element.textContent = element.getAttribute("data-" + lang);
+
+        element.textContent =
+            element.getAttribute("data-" + lang);
+
     });
+
 }
+
 setLanguage("en");
+
 </script>
+
 </body>
 </html>
