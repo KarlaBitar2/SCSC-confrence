@@ -1,28 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Individual Registration - IMPACT</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
-    <main class="page">
 
-        <section class="form-card">
-            <div class="form-logos">
-                <img src="{{ url_for('static', filename='images/scsc.png') }}"
-                     alt="SCSC Logo">
-                <img src="{{ url_for('static', filename='images/absher.jpeg') }}"
-                     alt="Absher Development Team Logo">
-                <img src="{{ url_for('static', filename='images/pioneers.png') }}"
-                alt="SCSC Logo">
-                <img src="{{ url_for('static', filename='images/center.jpeg') }}"
-                alt="SCSC Logo">
-                <img src="{{ url_for('static', filename='images/social3.png') }}"
-                alt="SCSC Logo">
-            </div>
+<main class="page">
 
+<section class="form-card">
+
+    <!-- LOGOS -->
+    <div class="form-logos">
+        <img src="{{ url_for('static', filename='images/scsc.png') }}" alt="SCSC Logo">
+        <img src="{{ url_for('static', filename='images/absher.jpeg') }}" alt="Absher Logo">
+        <img src="{{ url_for('static', filename='images/pioneers.png') }}" alt="Pioneers Logo">
+        <img src="{{ url_for('static', filename='images/center.jpeg') }}" alt="Center Logo">
+        <img src="{{ url_for('static', filename='images/social3.png') }}" alt="Social Logo">
+    </div>
+
+    <!-- LANGUAGE SWITCH -->
     <div class="language-switch">
         <button type="button" onclick="setLanguage('en')">English</button>
         <span>|</span>
@@ -30,36 +34,46 @@
     </div>
 
     <div class="brand">SCSC & Absher Development Team</div>
+
     <div class="eyebrow">IMPACT CONFERENCE</div>
 
-    <h1 data-en="Individual Registration" data-ar="تسجيل الأفراد">
+    <h1
+        data-en="Individual Registration"
+        data-ar="تسجيل الأفراد">
         Individual Registration
     </h1>
 
     <p class="intro"
        data-en="Join us at IMPACT. Complete the form below."
        data-ar="انضموا إلينا في إيمباكت، واملؤوا الاستمارة التالية.">
-       Join us at IMPACT. Complete the form below.
+        Join us at IMPACT. Complete the form below.
     </p>
 
     {% if error %}
-    <div class="alert">{{ error }}</div>
+    <div class="alert" id="server-error">{{ error }}</div>
     {% endif %}
 
-    <form method="POST" action="{{ url_for('individual_registration') }}">
+    <form method="POST"
+          action="{{ url_for('individual_registration') }}">
 
         <label>
-            <span data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</span>
+            <span data-en="Full Name *" data-ar="الاسم الكامل *">
+                Full Name *
+            </span>
             <input type="text" name="full_name" required>
         </label>
 
         <label>
-            <span data-en="Mobile Number *" data-ar="رقم الموبايل *">Mobile Number *</span>
+            <span data-en="Mobile Number *" data-ar="رقم الموبايل *">
+                Mobile Number *
+            </span>
             <input type="tel" name="phone" required>
         </label>
 
         <label>
-            <span data-en="Email (Optional)" data-ar="البريد الإلكتروني (اختياري)">Email (Optional)</span>
+            <span data-en="Email (Optional)" data-ar="البريد الإلكتروني (اختياري)">
+                Email (Optional)
+            </span>
             <input type="email" name="email">
         </label>
 
@@ -69,57 +83,149 @@
         </label>
 
         <label>
-            <span data-en="Governorate *" data-ar="المحافظة *">Governorate *</span>
+            <span data-en="Governorate *" data-ar="المحافظة *">
+                Governorate *
+            </span>
+
             <select name="governorate" required>
-                <option value="">Select / اختر</option>
-                <option value="Tartous">Tartous - طرطوس</option>
-                <option value="Latakia">Latakia - اللاذقية</option>
-                <option value="Damascus">Damascus - دمشق</option>
-                <option value="Rif Dimashq">Rif Dimashq - ريف دمشق</option>
-                <option value="Homs">Homs - حمص</option>
-                <option value="Hama">Hama - حماة</option>
-                <option value="Aleppo">Aleppo - حلب</option>
-                <option value="Idlib">Idlib - إدلب</option>
-                <option value="Other">Other - أخرى</option>
+                <option value=""
+                        data-en="Select a governorate"
+                        data-ar="اختر المحافظة">
+                    Select a governorate
+                </option>
+
+                <option value="Tartous"
+                        data-en="Tartous"
+                        data-ar="طرطوس">Tartous</option>
+
+                <option value="Latakia"
+                        data-en="Latakia"
+                        data-ar="اللاذقية">Latakia</option>
+
+                <option value="Damascus"
+                        data-en="Damascus"
+                        data-ar="دمشق">Damascus</option>
+
+                <option value="Rif Dimashq"
+                        data-en="Rif Dimashq"
+                        data-ar="ريف دمشق">Rif Dimashq</option>
+
+                <option value="Homs"
+                        data-en="Homs"
+                        data-ar="حمص">Homs</option>
+
+                <option value="Hama"
+                        data-en="Hama"
+                        data-ar="حماة">Hama</option>
+
+                <option value="Aleppo"
+                        data-en="Aleppo"
+                        data-ar="حلب">Aleppo</option>
+
+                <option value="Idlib"
+                        data-en="Idlib"
+                        data-ar="إدلب">Idlib</option>
+
+                <option value="Other"
+                        data-en="Other"
+                        data-ar="أخرى">Other</option>
             </select>
         </label>
 
         <label>
-            <span data-en="Current Status *" data-ar="الوضع الحالي *">Current Status *</span>
+            <span data-en="Current Status *" data-ar="الوضع الحالي *">
+                Current Status *
+            </span>
+
             <select name="status" required>
-                <option value="">Select / اختر</option>
-                <option value="University Student">University Student - طالب جامعي</option>
-                <option value="Graduate">Graduate - خريج</option>
-                <option value="Employee">Employee - موظف</option>
-                <option value="Other">Other - أخرى</option>
+                <option value=""
+                        data-en="Select your status"
+                        data-ar="اختر وضعك الحالي">
+                    Select your status
+                </option>
+
+                <option value="University Student"
+                        data-en="University Student"
+                        data-ar="طالب جامعي">University Student</option>
+
+                <option value="Graduate"
+                        data-en="Graduate"
+                        data-ar="خريج">Graduate</option>
+
+                <option value="Employee"
+                        data-en="Employee"
+                        data-ar="موظف">Employee</option>
+
+                <option value="Other"
+                        data-en="Other"
+                        data-ar="أخرى">Other</option>
             </select>
         </label>
 
         <label>
-            <span data-en="University or Workplace (Optional)"
-                  data-ar="الجامعة أو جهة العمل (اختياري)">
-                  University or Workplace (Optional)
+            <span
+                data-en="University or Workplace (Optional)"
+                data-ar="الجامعة أو جهة العمل (اختياري)">
+                University or Workplace (Optional)
             </span>
             <input type="text" name="institution">
         </label>
 
         <label>
-            <span data-en="Field of Interest *" data-ar="مجال الاهتمام *">Field of Interest *</span>
+            <span data-en="Field of Interest *" data-ar="مجال الاهتمام *">
+                Field of Interest *
+            </span>
+
             <select name="interest" required>
-                <option value="">Select / اختر</option>
-                <option value="Technology and AI">Technology and AI - التكنولوجيا والذكاء الاصطناعي</option>
-                <option value="Entrepreneurship">Entrepreneurship - ريادة الأعمال</option>
-                <option value="Business and Management">Business and Management - الأعمال والإدارة</option>
-                <option value="Personal Development">Personal Development - التطوير الشخصي</option>
-                <option value="Education">Education - التعليم</option>
-                <option value="Other">Other - أخرى</option>
+                <option value=""
+                        data-en="Select your interest"
+                        data-ar="اختر مجال اهتمامك">
+                    Select your interest
+                </option>
+
+                <option value="Technology and AI"
+                        data-en="Technology and AI"
+                        data-ar="التكنولوجيا والذكاء الاصطناعي">
+                    Technology and AI
+                </option>
+
+                <option value="Entrepreneurship"
+                        data-en="Entrepreneurship"
+                        data-ar="ريادة الأعمال">
+                    Entrepreneurship
+                </option>
+
+                <option value="Business and Management"
+                        data-en="Business and Management"
+                        data-ar="الأعمال والإدارة">
+                    Business and Management
+                </option>
+
+                <option value="Personal Development"
+                        data-en="Personal Development"
+                        data-ar="التطوير الشخصي">
+                    Personal Development
+                </option>
+
+                <option value="Education"
+                        data-en="Education"
+                        data-ar="التعليم">
+                    Education
+                </option>
+
+                <option value="Other"
+                        data-en="Other"
+                        data-ar="أخرى">
+                    Other
+                </option>
             </select>
         </label>
 
         <label>
-            <span data-en="Why do you want to participate in IMPACT? *"
-                  data-ar="لماذا ترغب بالمشاركة في إيمباكت؟ *">
-                  Why do you want to participate in IMPACT? *
+            <span
+                data-en="Why do you want to participate in IMPACT? *"
+                data-ar="لماذا ترغب بالمشاركة في إيمباكت؟ *">
+                Why do you want to participate in IMPACT? *
             </span>
             <textarea name="motivation" required></textarea>
         </label>
@@ -132,20 +238,40 @@
 
     </form>
 
-    <p class="privacy">IMPACT Conference | SCSC & Absher Development Team</p>
+    <p class="privacy">
+        IMPACT Conference | SCSC & Absher Development Team
+    </p>
+
 </section>
 </main>
 
 <script>
+
 function setLanguage(lang) {
+
+    localStorage.setItem("impact_language", lang);
+
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-en]").forEach(element => {
-        element.textContent = element.getAttribute("data-" + lang);
+
+        const translation = element.getAttribute("data-" + lang);
+
+        if (translation !== null) {
+            element.textContent = translation;
+        }
+
     });
+
 }
-setLanguage("en");
+
+const savedLanguage =
+    localStorage.getItem("impact_language") || "en";
+
+setLanguage(savedLanguage);
+
 </script>
+
 </body>
 </html>
