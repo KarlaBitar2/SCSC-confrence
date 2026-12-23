@@ -45,20 +45,65 @@ body {
     box-shadow: 0 15px 45px rgba(28, 61, 79, .10);
 }
 
-/* Logos INSIDE the form card */
+/* =====================================
+   LOGOS HEADER - SAME HORIZONTAL LEVEL
+===================================== */
+
+.logos-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+/* Organization logos - LEFT */
 
 .form-logos {
     display: flex;
+    flex-direction: row;
     justify-content: flex-start;
     align-items: center;
     gap: 12px;
-    margin-bottom: 30px;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
 }
 
 .form-logos img {
+    display: block;
     width: 55px;
     height: 45px;
     object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* IMPACT logo - RIGHT */
+
+.impact-welcome {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-shrink: 0;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.impact-main-logo {
+    display: block;
+    width: 250px;
+    height: 110px;
+    max-height: 110px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0;
 }
 
 /* Branding and headings */
@@ -275,6 +320,7 @@ html[dir="rtl"] .success {
 /* Mobile responsive design */
 
 @media (max-width: 700px) {
+
     body {
         padding: 20px 12px;
     }
@@ -306,11 +352,8 @@ html[dir="rtl"] .success {
         margin-bottom: 28px;
     }
 
-    .form-logos img {
-        width: 35px;
-        height: 30px;
-    }
 }
+
 /* QR CODE DESIGN */
 
 .qr-container {
@@ -395,6 +438,7 @@ html[dir="rtl"] .success {
     }
 
 }
+
 /* IMPACT - Registration Type Selection */
 
 .choice-grid {
@@ -451,6 +495,7 @@ html[dir="rtl"] .choice-card {
 }
 
 @media (max-width: 700px) {
+
     .choice-grid {
         grid-template-columns: 1fr;
         gap: 18px;
@@ -459,4 +504,50 @@ html[dir="rtl"] .choice-card {
     .choice-card {
         padding: 28px 18px;
     }
+
+}
+
+/* =====================================
+   MOBILE LOGOS HEADER
+===================================== */
+
+@media (max-width: 700px) {
+
+    .logos-header {
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .form-logos {
+        gap: 5px;
+    }
+
+    .form-logos img {
+        width: 32px;
+        height: 35px;
+    }
+
+    .impact-main-logo {
+        width: 125px;
+        height: 65px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .form-logos {
+        gap: 3px;
+    }
+
+    .form-logos img {
+        width: 26px;
+        height: 32px;
+    }
+
+    .impact-main-logo {
+        width: 105px;
+        height: 60px;
+    }
+
 }
