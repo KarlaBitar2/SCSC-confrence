@@ -16,10 +16,9 @@
 <main class="page">
 
     <section class="form-card">
-        
-          <!-- LANGUAGE SWITCH -->
-          <div class="language-switch">
 
+        <!-- LANGUAGE SWITCH -->
+        <div class="language-switch">
             <button type="button" onclick="setLanguage('en')">
                 English
             </button>
@@ -29,16 +28,12 @@
             <button type="button" onclick="setLanguage('ar')">
                 العربية
             </button>
-
         </div>
-
 
         <!-- LOGOS HEADER -->
         <div class="logos-header">
 
-            <!-- Organization Logos - Left Side -->
             <div class="form-logos">
-
                 <img src="{{ url_for('static', filename='images/scsc.png') }}"
                      alt="SCSC Logo">
 
@@ -53,18 +48,13 @@
 
                 <img src="{{ url_for('static', filename='images/social3.png') }}"
                      alt="Social Logo">
-
             </div>
 
-            <!-- IMPACT Logo - Right Side -->
             <div class="impact-welcome">
-
                 <img
                     src="{{ url_for('static', filename='images/impact-logo.png') }}"
                     alt="IMPACT Logo"
-                    class="impact-main-logo"
-                >
-
+                    class="impact-main-logo">
             </div>
 
         </div>
@@ -75,8 +65,9 @@
         </div>
 
         <!-- WELCOME TITLE -->
-        <h1 data-en="Welcome to IMPACT"
-            data-ar="أهلاً بكم في إيمباكت">
+        <h1
+            data-en="Welcome to IMPACT"
+            data-ar="أهلاً بكم في Impact">
             Welcome to IMPACT
         </h1>
 
@@ -88,9 +79,7 @@
         <p class="intro"
            data-en="Please choose your registration type."
            data-ar="يرجى اختيار نوع التسجيل.">
-
             Please choose your registration type.
-
         </p>
 
         <!-- REGISTRATION CHOICES -->
@@ -102,18 +91,21 @@
 
                 <div class="choice-icon">👤</div>
 
-                <h2 data-en="Individual"
+                <h2
+                    data-en="Individual"
                     data-ar="فرد">
                     Individual
                 </h2>
 
-                <p data-en="For young men and women"
-                   data-ar="للشباب والصبايا">
+                <p
+                    data-en="For young men and women"
+                    data-ar="للشباب والصبايا">
                     For young men and women
                 </p>
 
-                <span data-en="Register as Individual →"
-                      data-ar="التسجيل كفرد ←">
+                <span
+                    data-en="Register as Individual →"
+                    data-ar="التسجيل كفرد ←">
                     Register as Individual →
                 </span>
 
@@ -125,18 +117,21 @@
 
                 <div class="choice-icon">🏢</div>
 
-                <h2 data-en="Company"
+                <h2
+                    data-en="Company"
                     data-ar="شركة">
                     Company
                 </h2>
 
-                <p data-en="For companies and organizations"
-                   data-ar="للشركات والمؤسسات">
+                <p
+                    data-en="For companies and organizations"
+                    data-ar="للشركات والمؤسسات">
                     For companies and organizations
                 </p>
 
-                <span data-en="Register as Company →"
-                      data-ar="التسجيل كشركة ←">
+                <span
+                    data-en="Register as Company →"
+                    data-ar="التسجيل كشركة ←">
                     Register as Company →
                 </span>
 
@@ -157,21 +152,27 @@
 
 function setLanguage(lang) {
 
-    document.documentElement.lang = lang;
+    localStorage.setItem("impact_language", lang);
 
-    document.documentElement.dir =
-        lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-en]").forEach(element => {
 
-        element.textContent =
-            element.getAttribute("data-" + lang);
+        const translation = element.getAttribute("data-" + lang);
+
+        if (translation !== null) {
+            element.textContent = translation;
+        }
 
     });
 
 }
 
-setLanguage("en");
+const savedLanguage =
+    localStorage.getItem("impact_language") || "en";
+
+setLanguage(savedLanguage);
 
 </script>
 
