@@ -1,190 +1,167 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Registration - IMPACT</title>
 
-    <title>Company Registration</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    
+
 <main class="page">
 
-    <section class="form-card">
-        <div class="form-logos">
-            <img src="{{ url_for('static', filename='images/scsc.png') }}"
-                 alt="SCSC Logo">
-            <img src="{{ url_for('static', filename='images/absher.jpeg') }}"
-                 alt="Absher Development Team Logo">
-            <img src="{{ url_for('static', filename='images/pioneers.png') }}"
-            alt="SCSC Logo">
-            <img src="{{ url_for('static', filename='images/center.jpeg') }}"
-            alt="SCSC Logo">
-            <img src="{{ url_for('static', filename='images/social3.png') }}"
-            alt="SCSC Logo">
-        </div>
+<section class="form-card">
 
-        <div class="language-switch">
+    <!-- LOGOS -->
+    <div class="form-logos">
+        <img src="{{ url_for('static', filename='images/scsc.png') }}" alt="SCSC Logo">
+        <img src="{{ url_for('static', filename='images/absher.jpeg') }}" alt="Absher Logo">
+        <img src="{{ url_for('static', filename='images/pioneers.png') }}" alt="Pioneers Logo">
+        <img src="{{ url_for('static', filename='images/center.jpeg') }}" alt="Center Logo">
+        <img src="{{ url_for('static', filename='images/social3.png') }}" alt="Social Logo">
+    </div>
 
-            <button type="button" onclick="setLanguage('en')">English</button>
+    <!-- LANGUAGE SWITCH -->
+    <div class="language-switch">
+        <button type="button" onclick="setLanguage('en')">English</button>
+        <span>|</span>
+        <button type="button" onclick="setLanguage('ar')">العربية</button>
+    </div>
 
-            <span>|</span>
+    <div class="brand">SCSC & Absher Development Team</div>
 
-            <button type="button" onclick="setLanguage('ar')">العربية</button>
+    <p class="eyebrow"
+       data-en="CONFERENCE REGISTRATION"
+       data-ar="التسجيل في المؤتمر">
+        CONFERENCE REGISTRATION
+    </p>
 
-        </div>
+    <h1
+        data-en="Company Registration"
+        data-ar="تسجيل الشركات">
+        Company Registration
+    </h1>
 
-        <div class="brand">SCSC & Absher Development Team</div>
+    <p class="intro"
+       data-en="Welcome! Please complete the form below to register your company."
+       data-ar="أهلاً بكم! يرجى تعبئة النموذج التالي لتسجيل شركتكم.">
+        Welcome! Please complete the form below to register your company.
+    </p>
 
-        <p class="eyebrow"
+    {% if error %}
+    <div class="alert" id="server-error">{{ error }}</div>
+    {% endif %}
 
-           data-en="CONFERENCE REGISTRATION"
+    <form method="POST"
+          action="{{ url_for('company_registration') }}">
 
-           data-ar="التسجيل في المؤتمر">
+        <label>
+            <span data-en="Company Name *" data-ar="اسم الشركة *">
+                Company Name *
+            </span>
+            <input type="text" name="company_name" required>
+        </label>
 
-            CONFERENCE REGISTRATION
+        <label>
+            <span data-en="Company Representative Name *"
+                  data-ar="اسم ممثل الشركة *">
+                Company Representative Name *
+            </span>
+            <input type="text" name="representative_name" required>
+        </label>
 
-        </p>
+        <label>
+            <span data-en="Representative Job Title *"
+                  data-ar="المسمى الوظيفي للممثل *">
+                Representative Job Title *
+            </span>
+            <input type="text" name="job_title" required>
+        </label>
 
-        <h1 data-en="Registration for Impact"
+        <label>
+            <span data-en="Company Phone Number *"
+                  data-ar="رقم هاتف الشركة *">
+                Company Phone Number *
+            </span>
+            <input type="tel" name="company_phone" required>
+        </label>
 
-            data-ar="تسجيل لامباكت">Company Registration</h1>
+        <label>
+            <span data-en="Representative Phone Number *"
+                  data-ar="رقم هاتف ممثل الشركة *">
+                Representative Phone Number *
+            </span>
+            <input type="tel" name="representative_phone" required>
+        </label>
 
-        <p class="intro"
+        <label>
+            <span data-en="Company Email *"
+                  data-ar="البريد الإلكتروني للشركة *">
+                Company Email *
+            </span>
+            <input type="email" name="company_email" required>
+        </label>
 
-           data-en="Welcome! Please complete the form below to register your company."
+        <label>
+            <span data-en="Company Sector *"
+                  data-ar="قطاع عمل الشركة *">
+                Company Sector *
+            </span>
 
-           data-ar="أهلاً بكم! يرجى تعبئة النموذج التالي لتسجيل شركتكم.">
+            <select name="sector" required>
 
-            Welcome! Please complete the form below to register your company.
-
-        </p>
-
-        {% if error %}
-
-            <div class="alert" id="server-error">{{ error }}</div>
-
-        {% endif %}
-
-        <form method="POST" action="{{ url_for('company_registration') }}">
-
-            <label>
-
-                <span data-en="Company Name *" data-ar="اسم الشركة *">Company Name *</span>
-
-                <input type="text" name="company_name" required>
-
-            </label>
-
-            <label>
-
-                <span data-en="Company Representative Name *" data-ar="اسم ممثل الشركة *">Company Representative Name *</span>
-
-                <input type="text" name="representative_name" required>
-
-            </label>
-
-            <label>
-
-                <span data-en="Representative Job Title *" data-ar="المسمى الوظيفي للممثل *">Representative Job Title *</span>
-
-                <input type="text" name="job_title" required>
-
-            </label>
-
-            <label>
-
-                <span data-en="Company Phone Number *" data-ar="رقم هاتف الشركة *">Company Phone Number *</span>
-
-                <input type="tel" name="company_phone" required>
-
-            </label>
-
-            <label>
-
-                <span data-en="Representative Phone Number *" data-ar="رقم هاتف ممثل الشركة *">Representative Phone Number *</span>
-
-                <input type="tel" name="representative_phone" required>
-
-            </label>
-
-            <label>
-
-                <span data-en="Company Email *" data-ar="البريد الإلكتروني للشركة *">Company Email *</span>
-
-                <input type="email" name="company_email" required>
-
-            </label>
-
-            <label>
-
-                <span data-en="Company Sector *" data-ar="قطاع عمل الشركة *">Company Sector *</span>
-
-                <select name="sector" required>
-
-                    <option value=""
-
+                <option value=""
                         data-en="Select a sector"
+                        data-ar="اختر القطاع">
+                    Select a sector
+                </option>
 
-                        data-ar="اختر القطاع">Select a sector</option>
+                {% for sector in sectors %}
+                <option value="{{ sector }}"
+                        data-sector="{{ sector }}">
+                    {{ sector }}
+                </option>
+                {% endfor %}
 
-                    {% for sector in sectors %}
+            </select>
+        </label>
 
-                        <option value="{{ sector }}">{{ sector }}</option>
+        <label>
+            <span data-en="Number of Attendees *"
+                  data-ar="عدد الحضور *">
+                Number of Attendees *
+            </span>
+            <input type="number" name="attendees" min="1" required>
+        </label>
 
-                    {% endfor %}
+        <label>
+            <span data-en="Additional Notes"
+                  data-ar="ملاحظات إضافية">
+                Additional Notes
+            </span>
+            <textarea name="notes" rows="4"></textarea>
+        </label>
 
-                </select>
-
-            </label>
-
-            <label>
-
-                <span data-en="Number of Attendees *" data-ar="عدد الحضور *">Number of Attendees *</span>
-
-                <input type="number" name="attendees" min="1" required>
-
-            </label>
-
-            <label>
-
-                <span data-en="Additional Notes" data-ar="ملاحظات إضافية">Additional Notes</span>
-
-                <textarea name="notes" rows="4"></textarea>
-
-            </label>
-
-            <button type="submit"
-
+        <button type="submit"
                 data-en="Submit Registration"
-
                 data-ar="إرسال التسجيل">
+            Submit Registration
+        </button>
 
-                Submit Registration
+    </form>
 
-            </button>
+    <p class="privacy"
+       data-en="Your information will be used for conference registration and communication purposes."
+       data-ar="ستُستخدم معلوماتكم لأغراض التسجيل في المؤتمر والتواصل معكم.">
+        Your information will be used for conference registration and communication purposes.
+    </p>
 
-        </form>
-
-        <p class="privacy"
-
-           data-en="Your information will be used for conference registration and communication purposes."
-           data-ar="ستُستخدم معلوماتكم لأغراض التسجيل في المؤتمر والتواصل معكم.">
-
-            Your information will be used for conference registration and communication purposes.
-
-        </p>
-
-    </section>
-
+</section>
 </main>
 
 <script>
@@ -192,95 +169,95 @@
 const sectorTranslations = {
 
     "Information Technology & Software": "تكنولوجيا المعلومات والبرمجيات",
-
     "Telecommunications": "الاتصالات",
-
     "Banking & Finance": "المصارف والتمويل",
-
     "Healthcare & Pharmaceuticals": "الرعاية الصحية والصناعات الدوائية",
-
     "Education & Training": "التعليم والتدريب",
-
     "Engineering & Construction": "الهندسة والإنشاءات",
-
     "Manufacturing & Industry": "التصنيع والصناعة",
-
     "Trade & Retail": "التجارة والتجزئة",
-
     "Food & Beverage": "الأغذية والمشروبات",
-
     "Agriculture": "الزراعة",
-
     "Energy & Renewable Energy": "الطاقة والطاقة المتجددة",
-
     "Tourism & Hospitality": "السياحة والضيافة",
-
     "Transportation & Logistics": "النقل والخدمات اللوجستية",
-
     "Media & Marketing": "الإعلام والتسويق",
-
     "Consulting & Business Services": "الاستشارات وخدمات الأعمال",
-
     "NGOs": "المنظمات غير الحكومية",
-
     "Other": "أخرى"
+
+};
+
+const errorTranslations = {
+
+    "Please complete all required fields.":
+        "يرجى تعبئة جميع الحقول المطلوبة.",
+
+    "Please select a valid company sector.":
+        "يرجى اختيار قطاع صحيح للشركة.",
+
+    "Number of attendees must be at least 1.":
+        "يجب أن يكون عدد الحضور شخصاً واحداً على الأقل.",
+
+    "We could not save your registration right now. Please try again or contact the reception team.":
+        "تعذر حفظ التسجيل حالياً. يرجى المحاولة مجدداً أو التواصل مع فريق الاستقبال."
 
 };
 
 function setLanguage(lang) {
 
-    document.documentElement.lang = lang;
+    localStorage.setItem("impact_language", lang);
 
+    document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
+    // Translate all elements
     document.querySelectorAll("[data-en]").forEach(element => {
 
-        element.textContent = element.getAttribute("data-" + lang);
+        const translation = element.getAttribute("data-" + lang);
 
-    });
-
-    document.querySelectorAll("select option").forEach(option => {
-
-        const originalValue = option.value;
-
-        if (lang === "ar" && sectorTranslations[originalValue]) {
-
-            option.textContent = sectorTranslations[originalValue];
-
-        } else if (lang === "en" && originalValue) {
-
-            option.textContent = originalValue;
-
+        if (translation !== null) {
+            element.textContent = translation;
         }
 
     });
 
+    // Translate company sectors
+    document.querySelectorAll("select option[data-sector]").forEach(option => {
+
+        const originalValue = option.getAttribute("data-sector");
+
+        option.textContent = lang === "ar"
+            ? (sectorTranslations[originalValue] || originalValue)
+            : originalValue;
+
+    });
+
+    // Translate server error messages
     const error = document.getElementById("server-error");
 
-    if (error && lang === "ar") {
+    if (error) {
 
-        const translations = {
+        const originalError =
+            error.getAttribute("data-original") || error.textContent.trim();
 
-            "Please complete all required fields.": "يرجى تعبئة جميع الحقول المطلوبة.",
+        error.setAttribute("data-original", originalError);
 
-            "Please select a valid company sector.": "يرجى اختيار قطاع صحيح للشركة.",
-
-            "Number of attendees must be at least 1.": "يجب أن يكون عدد الحضور شخصاً واحداً على الأقل.",
-
-            "We could not save your registration right now. Please try again or contact the reception team.": "تعذر حفظ التسجيل حالياً. يرجى المحاولة مجدداً أو التواصل مع فريق الاستقبال."
-
-        };
-
-        error.textContent = translations[error.textContent] || error.textContent;
+        error.textContent = lang === "ar"
+            ? (errorTranslations[originalError] || originalError)
+            : originalError;
 
     }
 
 }
 
-setLanguage("en");
+// Load saved language
+const savedLanguage =
+    localStorage.getItem("impact_language") || "en";
+
+setLanguage(savedLanguage);
 
 </script>
 
 </body>
-
 </html>
