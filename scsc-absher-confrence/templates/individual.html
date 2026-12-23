@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Registration - IMPACT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+<section class="form-card">
+
+    <div class="language-switch">
+        <button type="button" onclick="setLanguage('en')">English</button>
+        <span>|</span>
+        <button type="button" onclick="setLanguage('ar')">العربية</button>
+    </div>
+
+    <div class="brand">SCSC & Absher Development Team</div>
+    <div class="eyebrow">IMPACT CONFERENCE</div>
+
+    <h1 data-en="Individual Registration" data-ar="تسجيل الأفراد">
+        Individual Registration
+    </h1>
+
+    <p class="intro"
+       data-en="Join us at IMPACT. Complete the form below."
+       data-ar="انضموا إلينا في إيمباكت، واملؤوا الاستمارة التالية.">
+       Join us at IMPACT. Complete the form below.
+    </p>
+
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('individual_registration') }}">
+
+        <label>
+            <span data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</span>
+            <input type="text" name="full_name" required>
+        </label>
+
+        <label>
+            <span data-en="Mobile Number *" data-ar="رقم الموبايل *">Mobile Number *</span>
+            <input type="tel" name="phone" required>
+        </label>
+
+        <label>
+            <span data-en="Email (Optional)" data-ar="البريد الإلكتروني (اختياري)">Email (Optional)</span>
+            <input type="email" name="email">
+        </label>
+
+        <label>
+            <span data-en="Age *" data-ar="العمر *">Age *</span>
+            <input type="number" name="age" min="12" max="100" required>
+        </label>
+
+        <label>
+            <span data-en="Governorate *" data-ar="المحافظة *">Governorate *</span>
+            <select name="governorate" required>
+                <option value="">Select / اختر</option>
+                <option value="Tartous">Tartous - طرطوس</option>
+                <option value="Latakia">Latakia - اللاذقية</option>
+                <option value="Damascus">Damascus - دمشق</option>
+                <option value="Rif Dimashq">Rif Dimashq - ريف دمشق</option>
+                <option value="Homs">Homs - حمص</option>
+                <option value="Hama">Hama - حماة</option>
+                <option value="Aleppo">Aleppo - حلب</option>
+                <option value="Idlib">Idlib - إدلب</option>
+                <option value="Other">Other - أخرى</option>
+            </select>
+        </label>
+
+        <label>
+            <span data-en="Current Status *" data-ar="الوضع الحالي *">Current Status *</span>
+            <select name="status" required>
+                <option value="">Select / اختر</option>
+                <option value="University Student">University Student - طالب جامعي</option>
+                <option value="Graduate">Graduate - خريج</option>
+                <option value="Employee">Employee - موظف</option>
+                <option value="Other">Other - أخرى</option>
+            </select>
+        </label>
+
+        <label>
+            <span data-en="University or Workplace (Optional)"
+                  data-ar="الجامعة أو جهة العمل (اختياري)">
+                  University or Workplace (Optional)
+            </span>
+            <input type="text" name="institution">
+        </label>
+
+        <label>
+            <span data-en="Field of Interest *" data-ar="مجال الاهتمام *">Field of Interest *</span>
+            <select name="interest" required>
+                <option value="">Select / اختر</option>
+                <option value="Technology and AI">Technology and AI - التكنولوجيا والذكاء الاصطناعي</option>
+                <option value="Entrepreneurship">Entrepreneurship - ريادة الأعمال</option>
+                <option value="Business and Management">Business and Management - الأعمال والإدارة</option>
+                <option value="Personal Development">Personal Development - التطوير الشخصي</option>
+                <option value="Education">Education - التعليم</option>
+                <option value="Other">Other - أخرى</option>
+            </select>
+        </label>
+
+        <label>
+            <span data-en="Why do you want to participate in IMPACT? *"
+                  data-ar="لماذا ترغب بالمشاركة في إيمباكت؟ *">
+                  Why do you want to participate in IMPACT? *
+            </span>
+            <textarea name="motivation" required></textarea>
+        </label>
+
+        <button type="submit"
+                data-en="Submit Registration"
+                data-ar="إرسال التسجيل">
+            Submit Registration
+        </button>
+
+    </form>
+
+    <p class="privacy">IMPACT Conference | SCSC & Absher Development Team</p>
+</section>
+</main>
+
+<script>
+function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + lang);
+    });
+}
+setLanguage("en");
+</script>
+</body>
+</html>
